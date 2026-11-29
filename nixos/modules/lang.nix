@@ -17,5 +17,6 @@
 
   console.keyMap = "pt-latin1";
 
-  services.xserver.xkb.layout = "pt";
+  services.xserver.xkb.layout = "pt,fr";
+  services.xserver.xkb.options = "grp:alt_shift_toggle";
 }
