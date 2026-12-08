@@ -1,17 +1,17 @@
 { config, pkgs, ... }:
 let
+#  rebuild = pkgs.writeTextFile {
+#    name = "rebuild";
+#    destination = "/bin/rebuild";
+#    executable = true;
+#
+#    text = ''
+#      sudo nixos-rebuild switch --flake ~/nix-dotfiles#$(hostname)
+#    '';
+#  };
   rebuild = pkgs.writeTextFile {
     name = "rebuild";
     destination = "/bin/rebuild";
-    executable = true;
-
-    text = ''
-      sudo nixos-rebuild switch --flake ~/nix-dotfiles#$(hostname)
-    '';
-  };
-  rebuildEncrypt = pkgs.writeTextFile {
-    name = "rebuildEncrypt";
-    destination = "/bin/rebuildEncrypt";
     executable = true;
 
     text = ''
@@ -58,7 +58,6 @@ in
 
     # Other
     rebuild
-    rebuildEncrypt
     luksCryptenroller
     vim
     wget
