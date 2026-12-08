@@ -21,6 +21,16 @@
     format = "yaml";
   };
 
+  sops.secrets.root-luks = {
+    sopsFile = ../../../secrets/luks.yaml;
+    format = "yaml";
+  };
+
+  sops.secrets.hdd-luks = {
+    sopsFile = ../../../secrets/luks.yaml;
+    format = "yaml";
+  };
+
   sops.secrets.immich_env = {
     sopsFile = ../../../secrets/immich.env;
     format = "dotenv";
