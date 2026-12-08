@@ -50,6 +50,9 @@ in
       @homepage host homepage.${domain}
       handle @homepage { reverse_proxy 127.0.0.1:3000 }
 
+      @ntfy host ntfy.${domain}
+      handle @ntfy { reverse_proxy 127.0.0.1:2586 }
+
       handle {
         abort
       }

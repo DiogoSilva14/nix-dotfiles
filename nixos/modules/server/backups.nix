@@ -22,8 +22,8 @@
     };
 
     backupPrepareCommand = ''
-      if ! ${pkgs.util-linux}/bin/mountpoint -q /mnt/hetzner; then
-        echo "ERROR: /mnt/hetzner is not mounted; aborting backup."
+      if ! ${pkgs.coreutils}/bin/ls /mnt/hetzner >/dev/null 2>&1; then
+        echo "ERROR: /mnt/hetzner is unavailable; aborting backup."
         exit 1
       fi
 
@@ -50,6 +50,19 @@
       systemctl start docker-nextcloud-db.service
       systemctl start docker-nextcloud-redis.service
       systemctl start docker-nextcloud.service
+
+      if [ "$SERVICE_RESULT" = "success" ]; then
+        ${pkgs.ntfy-sh}/bin/ntfy publish \
+          --title "Hetzner Backup successful" \
+          https://ntfy.tiohome.world/dps_alerts \
+          "Restic hetzner backup completed successfully"
+      else
+        ${pkgs.ntfy-sh}/bin/ntfy publish \
+          --title "Hetzner Backup failed" \
+          --priority 5 \
+          https://ntfy.tiohome.world/dps_alerts \
+          "Restic hetzner backup failed: $SERVICE_RESULT"
+      fi
     '';
 
     pruneOpts = [
@@ -79,9 +92,19 @@
     };
 
     backupPrepareCommand = ''
-      if ! ${pkgs.util-linux}/bin/mountpoint -q /mnt/external_hdd; then
-        echo "ERROR: /mnt/external_hdd is not mounted; aborting backup."
+      if ! ${pkgs.coreutils}/bin/ls /mnt/external_hdd >/dev/null 2>&1; then
+        echo "ERROR: /mnt/external_hdd is unavailable; aborting backup."
         exit 1
+      fi
+    '';
+
+    backupCleanupCommand = ''
+      if ! [ "$SERVICE_RESULT" = "success" ]; then
+        ${pkgs.ntfy-sh}/bin/ntfy publish \
+          --title "Local HDD Backup failed" \
+          --priority 5 \
+          https://ntfy.tiohome.world/dps_alerts \
+          "Restic local hdd backup failed: $SERVICE_RESULT"
       fi
     '';
 
