@@ -1,6 +1,6 @@
 {
   imports = [
-    ./bazarr.nix
+    ./arr-stack.nix
     ./couchdb.nix
     ./homeassistant.nix
     ./homepage.nix

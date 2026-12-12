@@ -51,9 +51,9 @@
       ];
 
       volumes = [
-        "/data/containers/immich/library:/data"
+        "/data/share/immich-library:/data"
+        "/data/share/photography:/mnt/photography:ro"
         "/etc/localtime:/etc/localtime:ro"
-        "/data/shares/photography:/mnt/photography:ro"
       ];
 
       dependsOn = [

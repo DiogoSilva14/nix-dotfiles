@@ -29,6 +29,15 @@ in
       @bazarr host bazarr.${domain}
       handle @bazarr { reverse_proxy 127.0.0.1:6767 }
 
+      @prowlarr host prowlarr.${domain}
+      handle @prowlarr { reverse_proxy 127.0.0.1:9696 }
+
+      @sonarr host sonarr.${domain}
+      handle @sonarr { reverse_proxy 127.0.0.1:8989 }
+
+      @radarr host radarr.${domain}
+      handle @radarr { reverse_proxy 127.0.0.1:7878 }
+
       @couchdb host couchdb.${domain}
       handle @couchdb { reverse_proxy 127.0.0.1:5984 }
 

@@ -1,30 +1,26 @@
+{ config, ... }:
+let
+  automount_opts = "x-systemd.automount,x-systemd.idle-timeout=60,x-systemd.device-timeout=5s,x-systemd.mount-timeout=5s";
+  base_opts = [
+    "${automount_opts},credentials=${config.sops.secrets.smb_env.path}"
+    "nofail"
+    "mfsymlinks"
+  ];
+in
 {
-  services.samba = {
-    enable = true;
-    openFirewall = true;
-    settings = {
-      global = {
-        "workgroup" = "WORKGROUP";
-        "server string" = "tiosmb";
-        "netbios name" = "tiosmb";
-        "security" = "user";
-        #"use sendfile" = "yes";
-        #"max protocol" = "smb2";
-        # note: localhost is the ipv6 localhost ::1
-        "hosts allow" = "100.94.27.33 127.0.0.1 localhost";
-        "hosts deny" = "0.0.0.0/0";
-        "guest account" = "nobody";
-        "map to guest" = "bad user";
-      };
-      "photography" = {
-        "path" = "/data/shares/photography";
-        "browseable" = "yes";
-        "read only" = "no";
-        "guest ok" = "no";
-        "create mask" = "0644";
-        "directory mask" = "0755";
-        "force user" = "dps";
-      };
-    };
+  fileSystems."/data/share" = {
+    device = "//100.86.81.18/dps_share";
+    fsType = "cifs";
+    options = base_opts ++ [ "uid=1000,gid=100" ];
+  };
+
+  fileSystems."/data/share_nextcloud" = {
+    device = "//100.86.81.18/dps_share/nextcloud-data";
+    fsType = "cifs";
+    options = base_opts ++ [
+      "uid=33,gid=33"
+      "file_mode=0770"
+      "dir_mode=0770"
+    ];
   };
 }

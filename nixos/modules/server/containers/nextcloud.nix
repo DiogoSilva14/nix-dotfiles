@@ -45,6 +45,7 @@
 
       volumes = [
         "/data/containers/nextcloud/data:/var/www/html"
+        "/data/share_nextcloud:/var/www/html/data"
       ];
 
       environmentFiles = [
