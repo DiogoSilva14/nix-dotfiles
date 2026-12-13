@@ -15,6 +15,9 @@
     device = "//100.86.81.18/dps_share/photography";
     fsType = "cifs";
     options = [
+      "uid=1000,gid=100"
+      "file_mode=0770"
+      "dir_mode=0770"
       "x-systemd.automount"
       "x-systemd.idle-timeout=60"
       "x-systemd.device-timeout=5s"
