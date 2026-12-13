@@ -10,12 +10,6 @@
     options = "--delete-older-than 14d";
   };
 
-  sops.age.keyFile = "/home/dps/.config/sops/age/keys.txt";
-  sops.secrets.smb_env = {
-    sopsFile = ../../secrets/smb.env;
-    format = "dotenv";
-  };
-
   environment.systemPackages = [ pkgs.cifs-utils ];
   fileSystems."/mnt/photography" = {
     device = "//100.86.81.18/dps_share/photography";
