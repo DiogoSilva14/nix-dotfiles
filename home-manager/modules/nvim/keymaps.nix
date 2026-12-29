@@ -81,6 +81,18 @@
       key = "<leader>ff";
       action.__raw = "function() vim.lsp.buf.format({ async = true }) end";
     }
+    # Toggle diagnostics for the current buffer (LSP stays attached)
+    {
+      mode = "n";
+      key = "<leader>ld";
+      action.__raw = ''
+        function()
+          local enabled = vim.diagnostic.is_enabled({ bufnr = 0 })
+          vim.diagnostic.enable(not enabled, { bufnr = 0 })
+          vim.notify("Diagnostics " .. (enabled and "off" or "on"))
+        end
+      '';
+    }
   ];
 
 }
