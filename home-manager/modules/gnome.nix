@@ -1,4 +1,15 @@
 { config, pkgs, lib, ... }:
+let
+  wallpaperDir = ./wallpapers;
+  setWallpaper = pkgs.writeShellScript "set-wallpaper" ''
+    export PATH=${lib.makeBinPath [ pkgs.coreutils pkgs.findutils pkgs.glib ]}
+    img=$(find ${wallpaperDir} -type f \( -name '*.jpg' -o -name '*.jpeg' -o -name '*.png' \) | shuf -n1)
+    uri="file://$img"
+    gsettings set org.gnome.desktop.background picture-uri "$uri"
+    gsettings set org.gnome.desktop.background picture-uri-dark "$uri"
+    gsettings set org.gnome.desktop.screensaver picture-uri "$uri"
+  '';
+in
 {
   dconf = {
     enable = true;
@@ -23,11 +34,16 @@
       };
 
       "org/gnome/desktop/background" = {
-        picture-uri-dark = "${config.home.homeDirectory}/nix-dotfiles/home-manager/modules/wallpaper.jpg";
+        picture-uri-dark = "file://${./wallpapers/wallpaper.jpg}";
+        picture-options = "scaled";
+        primary-color = "#000000";
+        secondary-color = "#000000";
+        color-shading-type = "solid";
       };
 
       "org/gnome/desktop/screensaver" = {
-        picture-uri = "${config.home.homeDirectory}/nix-dotfiles/home-manager/modules/wallpaper.jpg";
+        picture-uri = "file://${./wallpapers/wallpaper.jpg}";
+        picture-options = "scaled";
         lock-delay = lib.gvariant.mkInt32 900;
       };
 
@@ -62,6 +78,24 @@
         name = "Flameshot";
       };
     };
+  };
+
+  systemd.user.services.set-wallpaper = {
+    Unit.Description = "Set a random wallpaper";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${setWallpaper}";
+    };
+  };
+
+  systemd.user.timers.set-wallpaper = {
+    Unit.Description = "Periodically change wallpaper";
+    Timer = {
+      OnBootSec = "1min";
+      OnUnitActiveSec = "5min";
+      Unit = "set-wallpaper.service";
+    };
+    Install.WantedBy = [ "timers.target" ];
   };
 
   home.packages = with pkgs; [
